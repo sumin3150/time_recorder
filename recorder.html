@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>勤怠記録 — 業務開始/終了</title>
+    <meta name="description" content="業務開始・業務終了ボタンと現在時刻の表示" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="main" role="group" aria-label="メイン操作">
+        <section class="clock" aria-live="polite" aria-atomic="true">
+          <div class="date" id="current-date">--月--日（-）</div>
+          <div class="time" id="current-time">--:--</div>
+        </section>
+
+        <section class="identity" aria-label="氏名コード入力">
+          <label class="label" for="employee-code">氏名コード（社員番号）</label>
+          <input
+            id="employee-code"
+            class="input"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9A-Za-z\-_.]+"
+            placeholder="例: 12345"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="employee-code-hint"
+          />
+          <div id="employee-code-hint" class="hint">半角英数（記録時に一緒に保存されます）</div>
+        </section>
+
+        <section class="actions">
+          <button id="start-btn" class="btn btn-start" type="button">業務開始</button>
+          <button id="end-btn" class="btn btn-end" type="button">業務終了</button>
+        </section>
+
+        <section class="locations" aria-label="業務場所選択">
+          <button class="btn btn-location" type="button" data-location="SWR">SWR</button>
+          <button class="btn btn-location" type="button" data-location="SWH">SWH</button>
+          <button class="btn btn-location" type="button" data-location="自宅">自宅</button>
+          <button class="btn btn-location" type="button" data-location="出張">出張</button>
+          <button class="btn btn-location" type="button" data-location="その他">その他</button>
+        </section>
+
+        <section class="save" aria-label="CSVファイル記録">
+          <button id="csv-save-btn" class="btn btn-save" type="button">ファイル記録</button>
+        </section>
+      </div>
+
+      <aside class="sidebar" aria-live="polite" aria-atomic="true">
+        <div class="panel">
+          <div class="panel-title">最新記録</div>
+          <div class="kv">
+            <div class="k">業務開始</div>
+            <div class="v" id="record-start">—</div>
+            <button class="btn-mini edit-btn" type="button" data-edit="start">編集</button>
+          </div>
+          <div class="kv">
+            <div class="k">業務終了</div>
+            <div class="v" id="record-end">—</div>
+            <button class="btn-mini edit-btn" type="button" data-edit="end">編集</button>
+          </div>
+          <div class="kv"><div class="k">業務場所</div><div class="v" id="record-location">—</div></div>
+        </div>
+
+        <div class="panel" style="margin-top:12px">
+          <div class="panel-title">CSV連携</div>
+          <div class="kv" style="grid-template-columns: auto 1fr auto;">
+            <div class="k">ファイル</div>
+            <div class="v" id="csv-status">未連携</div>
+            <button id="csv-bind-btn" class="btn-mini" type="button">CSV選択</button>
+          </div>
+          <div class="hint">time.csv を選択後、「ファイル記録」ボタンで当日分を上書き更新します。</div>
+        </div>
+      </aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+  </html>
